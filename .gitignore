@@ -1,28 +1,5 @@
-# Visual Studio cache and build files
-.vs/
-bin/
-obj/
-*.user
-*.suo
-*.cache
-*.log
-*.dbmdl
-*.vscode/
-
-# Temporary files
-*.tmp
-*.temp
-*.pid
-*.svclog
-
-# Build results
-*.dll
-*.exe
-*.pdb
-
-# User-specific files
-*.userosscache
-*.userprefs
-
-# ASP.NET files
-wwwroot/uploads/
+bin/ 
+obj/ 
+.vs/ 
+*.user 
+*.suo 
