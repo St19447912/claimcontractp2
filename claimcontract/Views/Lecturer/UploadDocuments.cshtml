@@ -1,0 +1,33 @@
+﻿@model claimcontract.Models.Claim
+
+@{
+    ViewData["Title"] = "Upload Document";
+}
+
+<h2>Upload Document for Claim #@Model.Id</h2>
+
+<form asp-controller="Lecturer" asp-action="UploadDocuments" method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+
+    <!-- Hidden input to send the claim ID -->
+    <input type="hidden" name="claimId" value="@Model.Id" />
+
+    <div>
+        <label for="document">Choose file (.pdf, .docx, .xlsx)</label>
+        <input type="file" id="document" name="document" accept=".pdf,.docx,.xlsx" required />
+    </div>
+
+    <div style="margin-top: 10px;">
+        <button type="submit">Upload Document</button>
+    </div>
+</form>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert success">@TempData["Success"]</div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert error">@TempData["Error"]</div>
+}

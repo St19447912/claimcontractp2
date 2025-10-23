@@ -1,0 +1,49 @@
+﻿@model IEnumerable<claimcontract.Models.Claim>
+
+<h2>Verified Claims</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Lecturer</th>
+            <th>Month/Year</th>
+            <th>Hours</th>
+            <th>Attachments</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Id</td>
+                <td>@c.LecturerId</td>
+                <td>@c.Month/@c.Year</td>
+                <td>@c.TotalHours</td>
+                <td>
+                    @if (c.Attachments.Any())
+                    {
+                        foreach (var a in c.Attachments)
+                        {
+                            <a href="@a.FilePath" target="_blank">@a.FileName</a>
+                
+                            <br />
+                        }
+                    }
+                    else
+                    {
+                        <span>No files</span>
+                    }
+                </td>
+                <td>
+                    <form asp-action="Decide" method="post">
+                        <input type="hidden" name="id" value="@c.Id" />
+                        <button name="decision" value="Approve" type="submit">Approve</button>
+                        <button name="decision" value="Reject" type="submit">Reject</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

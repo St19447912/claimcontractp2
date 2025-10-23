@@ -1,0 +1,47 @@
+﻿@model IEnumerable<claimcontract.Models.Claim>
+
+@{
+    ViewData["Title"] = "My Claims";
+}
+
+<h2>My Claims</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Month/Year</th>
+            <th>Hours</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Attachments</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Id</td>
+                <td>@c.Month/@c.Year</td>
+                <td>@c.TotalHours</td>
+                <td>@c.TotalAmount</td>
+                <td>@c.Status</td>
+                <td>
+                    @if (c.Attachments != null && c.Attachments.Any())
+                    {
+                        foreach (var a in c.Attachments)
+                        {
+                            <a href="@a.FilePath" target="_blank">@a.FileName</a>
+                
+                            <br />
+                        }
+                    }
+                    else
+                    {
+                        <span>No files</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

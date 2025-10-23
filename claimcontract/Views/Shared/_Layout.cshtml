@@ -1,0 +1,90 @@
+﻿<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - ClaimContract</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        header {
+            background-color: #333;
+        }
+
+            header .navbar {
+                display: flex;
+                list-style: none;
+                margin: 0;
+                padding: 0.5rem 1rem;
+                justify-content: space-around;
+            }
+
+                header .navbar li a {
+                    color: white;
+                    text-decoration: none;
+                    font-weight: bold;
+                }
+
+                    header .navbar li a:hover {
+                        text-decoration: underline;
+                    }
+
+        main.container {
+            padding: 1rem;
+            min-height: calc(100vh - 50px - 50px); /* footer height approx */
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem 0;
+            background-color: #f2f2f2;
+        }
+
+        .alert {
+            padding: 0.5rem 1rem;
+            margin-bottom: 1rem;
+            border-radius: 4px;
+        }
+
+            .alert.success {
+                background-color: #d4edda;
+                color: #155724;
+            }
+
+            .alert.error {
+                background-color: #f8d7da;
+                color: #721c24;
+            }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <ul class="navbar">
+                <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li><a asp-controller="Account" asp-action="Login">Login</a></li>
+                <li><a asp-controller="Lecturer" asp-action="Dashboard">Lecturer</a></li>
+                <li><a asp-controller="Coordinator" asp-action="Dashboard">Coordinator</a></li>
+                <li><a asp-controller="Manager" asp-action="Dashboard">Manager</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert success">@TempData["Success"]</div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert error">@TempData["Error"]</div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer>
+        <div class="container">CMCS — Prototype</div>
+    </footer>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

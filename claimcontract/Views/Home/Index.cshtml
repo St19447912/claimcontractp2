@@ -1,0 +1,25 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<h2>Welcome to the Contract Monthly Claim System (CMCS)</h2>
+
+<div class="dashboard">
+    <div class="card">
+        <h3>Lecturer Portal</h3>
+        <p>Submit claims, upload supporting documents, and track status.</p>
+        <a asp-controller="Account" asp-action="LecturerLogin">Login</a>
+    </div>
+
+    <div class="card">
+        <h3>Coordinator Portal</h3>
+        <p>Verify submitted claims.</p>
+        <a asp-controller="Account" asp-action="CoordinatorLogin">Login</a>
+    </div>
+
+    <div class="card">
+        <h3>Manager Portal</h3>
+        <p>Approve verified claims.</p>
+        <a asp-controller="Account" asp-action="ManagerLogin">Login</a>
+    </div>
+</div>

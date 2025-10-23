@@ -1,0 +1,30 @@
+﻿@{
+    ViewData["Title"] = "Lecturer Dashboard";
+    var user = ViewBag.User as string ?? "Lecturer";
+}
+
+<h2>Welcome, @user</h2>
+
+<div class="dashboard">
+    <div class="card">
+        <h3>Submit a Claim</h3>
+        <p>Enter hours, rate and optional document.</p>
+        <a asp-action="SubmitClaim">Submit Claim</a>
+    </div>
+
+    <div class="card">
+        <h3>View My Claims</h3>
+        <p>Track status of your claims.</p>
+        <a asp-action="ViewClaims">View Claims</a>
+    </div>
+
+    <div class="card">
+        <h3>Upload Documents</h3>
+        <p>Attach supporting documents to an existing claim.</p>
+        <a asp-action="UploadDocuments">Upload</a>
+    </div>
+</div>
+
+<form method="get" asp-controller="Account" asp-action="Logout">
+    <button type="submit">Logout</button>
+</form>

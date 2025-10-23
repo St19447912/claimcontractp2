@@ -1,0 +1,25 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+
+<h2>Login — choose role</h2>
+
+<div class="dashboard">
+    <div class="card">
+        <h3>Lecturer</h3>
+        <p>Sign in as Lecturer (demo credentials shown later).</p>
+        <a asp-action="LecturerLogin">Login as Lecturer</a>
+    </div>
+
+    <div class="card">
+        <h3>Coordinator</h3>
+        <p>Sign in as Coordinator.</p>
+        <a asp-action="CoordinatorLogin">Login as Coordinator</a>
+    </div>
+
+    <div class="card">
+        <h3>Manager</h3>
+        <p>Sign in as Manager.</p>
+        <a asp-action="ManagerLogin">Login as Manager</a>
+    </div>
+</div>
