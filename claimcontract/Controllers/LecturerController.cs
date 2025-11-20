@@ -79,7 +79,7 @@ namespace claimcontract.Controllers
             return RedirectToAction(nameof(Dashboard));
         }
 
-        // ------------------ New Actions ------------------
+       
 
         [HttpGet]
         public IActionResult ViewClaims()

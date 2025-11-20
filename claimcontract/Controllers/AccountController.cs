@@ -13,10 +13,10 @@ namespace claimcontract.Controllers
 
         public AccountController(ApplicationDbContext db) { _db = db; }
 
-        // Default login page (main cards)
+        // Default login page 
         public IActionResult Login() => View();
 
-        // Role-based login view (shared)
+        // Role-based login view ]
         [HttpGet]
         public IActionResult RoleLogin(string role)
         {
