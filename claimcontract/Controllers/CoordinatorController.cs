@@ -37,7 +37,7 @@ namespace claimcontract.Controllers
             if (check != null) return check;
 
             var claims = _db.Claims
-                .Where(c => c.Status == "Submitted")
+                .Where(c => c.Status == ClaimStatuses.Submitted)
                 .Include(c => c.Attachments)
                 .Include(c => c.Approvals)
                 .OrderByDescending(c => c.SubmittedAt)
@@ -58,11 +58,11 @@ namespace claimcontract.Controllers
 
             if (decision == "Verify")
             {
-                claim.Status = "Verified";
+                claim.Status = ClaimStatuses.Verified;
             }
             else
             {
-                claim.Status = "Rejected";
+                claim.Status = ClaimStatuses.Rejected;
             }
 
             claim.Approvals.Add(new Approval
