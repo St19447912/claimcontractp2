@@ -1,20 +1,28 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.ComponentModel.DataAnnotations;
 
-namespace claimcontract.Models
+namespace ContractClaimSystem.Models
 {
     public class Claim
     {
-        public int Id { get; set; }
-        public int LecturerId { get; set; }
-        public int Month { get; set; }
-        public int Year { get; set; }
-        public decimal TotalHours { get; set; }
-        public decimal HourlyRate { get; set; }
-        public decimal TotalAmount { get; set; }
-        public string Status { get; set; } = "Submitted";
-        public DateTime SubmittedAt { get; set; } = DateTime.UtcNow;
+        [Key]
+        public int ClaimId { get; set; }
 
-        public List<Attachment> Attachments { get; set; } = new();
-        public List<Approval> Approvals { get; set; } = new();
+        [Required]
+        public int LecturerId { get; set; }
+
+        [Required]
+        [Range(0, 200)]
+        public double HoursWorked { get; set; }
+
+        [Required]
+        [Range(0, 1000)]
+        public double HourlyRate { get; set; }
+
+        public double TotalPayment { get; set; }
+
+        public bool IsApproved { get; set; } = false;
+
+        public DateTime SubmittedOn { get; set; } = DateTime.Now;
     }
 }
