@@ -18,11 +18,12 @@ namespace claimcontract.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            // Seed demo users
+            // Seed demo users (including HR)
             modelBuilder.Entity<claimcontract.Models.User>().HasData(
                 new claimcontract.Models.User { Id = 1, Username = "lecturer1", Password = "1234", Name = "Lecturer One", Role = "Lecturer", StaffNumber = "L001" },
                 new claimcontract.Models.User { Id = 2, Username = "coord1", Password = "1234", Name = "Coordinator One", Role = "Coordinator", StaffNumber = "C001" },
-                new claimcontract.Models.User { Id = 3, Username = "manager1", Password = "1234", Name = "Manager One", Role = "Manager", StaffNumber = "M001" }
+                new claimcontract.Models.User { Id = 3, Username = "manager1", Password = "1234", Name = "Manager One", Role = "Manager", StaffNumber = "M001" },
+                new claimcontract.Models.User { Id = 4, Username = "hr1", Password = "1234", Name = "HR One", Role = "HR", StaffNumber = "H001" }
             );
         }
     }
