@@ -1,0 +1,39 @@
+﻿@model IEnumerable<claimcontract.Models.Claim>
+@{
+    ViewData["Title"] = "HR Dashboard";
+}
+<h2>HR Dashboard</h2>
+
+<form asp-action="GenerateMonthlyReport" method="get" style="margin-bottom:12px;">
+    <label>Month: <input type="number" name="month" min="1" max="12" required /></label>
+    <label>Year: <input type="number" name="year" min="2000" max="2100" required /></label>
+    <button type="submit">Generate CSV Report</button>
+</form>
+
+<table class="table">
+    <thead><tr><th>Id</th><th>Lecturer</th><th>Month/Year</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Id</td>
+                <td>@c.LecturerId</td>
+                <td>@c.Month/@c.Year</td>
+                <td>@c.TotalAmount</td>
+                <td>@c.Status</td>
+                <td>
+                    <form asp-action="MarkAsProcessing" method="post" style="display:inline">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@c.Id" />
+                        <button type="submit">Mark Processing</button>
+                    </form>
+                    <form asp-action="MarkAsPaid" method="post" style="display:inline">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@c.Id" />
+                        <button type="submit">Mark Paid</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

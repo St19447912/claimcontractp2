@@ -1,53 +1,93 @@
-﻿@model claimcontract.Models.Claim
+﻿@model claimcontract.Models.ClaimCreateViewModel
 @{
     ViewData["Title"] = "Submit Claim";
 }
 
 <h2>Submit Claim</h2>
 
-<form asp-action="SubmitClaim" method="post" enctype="multipart/form-data" class="compact-form">
+<form id="claimForm" asp-action="SubmitClaim" method="post" enctype="multipart/form-data" class="compact-form">
+    @Html.AntiForgeryToken()
+
     <div class="form-row-inline">
         <div>
             <label for="month">Month</label>
-            <input type="number" id="month" name="month" class="form-control-sm" required />
+            <input asp-for="Month" type="number" id="month" name="Month" class="form-control-sm" required min="1" max="12" />
+            <span asp-validation-for="Month" class="text-danger"></span>
         </div>
         <div>
             <label for="year">Year</label>
-            <input type="number" id="year" name="year" class="form-control-sm" required />
+            <input asp-for="Year" type="number" id="year" name="Year" class="form-control-sm" required min="2000" max="2100" />
+            <span asp-validation-for="Year" class="text-danger"></span>
         </div>
         <div>
             <label for="hoursWorked">Hours Worked</label>
-            <input type="number" id="hoursWorked" name="hoursWorked" step="0.01" class="form-control-sm" required />
+            <input asp-for="HoursWorked" type="number" id="hoursWorked" name="HoursWorked" step="0.01" class="form-control-sm" required min="0" max="500" />
+            <span asp-validation-for="HoursWorked" class="text-danger"></span>
         </div>
         <div>
             <label for="hourlyRate">Hourly Rate</label>
-            <input type="number" id="hourlyRate" name="hourlyRate" step="0.01" class="form-control-sm" required />
+            <input asp-for="HourlyRate" type="number" id="hourlyRate" name="HourlyRate" step="0.01" class="form-control-sm" required min="0" max="10000" />
+            <span asp-validation-for="HourlyRate" class="text-danger"></span>
         </div>
     </div>
 
     <div class="form-row-inline">
         <div style="flex:2;">
             <label for="notes">Notes</label>
-            <input type="text" id="notes" name="notes" class="form-control-sm" placeholder="Optional" />
+            <input asp-for="Notes" type="text" id="notes" name="Notes" class="form-control-sm" placeholder="Optional" />
         </div>
         <div style="flex:1;">
             <label for="document">Upload Doc</label>
-            <input type="file" id="document" name="document" class="form-control-sm" />
+            <input asp-for="Document" type="file" id="document" name="Document" class="form-control-sm" accept=".pdf,.docx,.xlsx" />
         </div>
         <div style="align-self:end;">
-            <button type="submit" class="btn btn-primary btn-sm">Submit</button>
+            <div>
+                <label>Total Amount</label>
+                <div id="totalAmountDisplay" style="font-weight:700">0.00</div>
+            </div>
+            <button id="submitBtn" type="submit" class="btn btn-primary btn-sm" disabled>Submit</button>
         </div>
     </div>
 </form>
 
-<style>
-    .compact-form {
-        max-width: 900px;
-        margin: auto;
-        font-size: 0.85rem;
-    }
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            const hoursEl = document.getElementById('hoursWorked');
+            const rateEl = document.getElementById('hourlyRate');
+            const submitBtn = document.getElementById('submitBtn');
+            const totalEl = document.getElementById('totalAmountDisplay');
 
-    .form-row-inline {
-        display: flex;
-        gap: 10px;
-        margin-bottom: 8px;
+            function parseNum(v) {
+                const n = parseFloat(v);
+                return isNaN(n) ? 0 : n;
+            }
+
+            function validateAndCompute() {
+                const hours = parseNum(hoursEl.value);
+                const rate = parseNum(rateEl.value);
+
+                // Business rules
+                const maxHours = 500; // adjust if required
+                const maxRate = 10000;
+
+                let valid = true;
+
+                if (hours < 0 || hours > maxHours) valid = false;
+                if (rate < 0 || rate > maxRate) valid = false;
+
+                const total = hours * rate;
+                totalEl.textContent = total.toFixed(2);
+
+                submitBtn.disabled = !valid || hours === 0 || rate === 0;
+            }
+
+            hoursEl.addEventListener('input', validateAndCompute);
+            rateEl.addEventListener('input', validateAndCompute);
+
+            // init
+            validateAndCompute();
+        })();
+    </script>
+}
