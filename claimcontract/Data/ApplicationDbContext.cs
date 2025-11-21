@@ -18,6 +18,14 @@ namespace claimcontract.Data
         {
             base.OnModelCreating(modelBuilder);
 
+            // Configure decimal precision for Claim entity
+            modelBuilder.Entity<MyClaim>(entity =>
+            {
+                entity.Property(e => e.HourlyRate).HasPrecision(18, 2);
+                entity.Property(e => e.TotalAmount).HasPrecision(18, 2);
+                entity.Property(e => e.TotalHours).HasPrecision(18, 2);
+            });
+
             // Seed demo users (including HR)
             modelBuilder.Entity<claimcontract.Models.User>().HasData(
                 new claimcontract.Models.User { Id = 1, Username = "lecturer1", Password = "1234", Name = "Lecturer One", Role = "Lecturer", StaffNumber = "L001" },
@@ -25,6 +33,7 @@ namespace claimcontract.Data
                 new claimcontract.Models.User { Id = 3, Username = "manager1", Password = "1234", Name = "Manager One", Role = "Manager", StaffNumber = "M001" },
                 new claimcontract.Models.User { Id = 4, Username = "hr1", Password = "1234", Name = "HR One", Role = "HR", StaffNumber = "H001" }
             );
+
         }
     }
 }

@@ -97,6 +97,7 @@ namespace claimcontract.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<decimal>("HourlyRate")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("LecturerId")
@@ -113,9 +114,11 @@ namespace claimcontract.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<decimal>("TotalAmount")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<decimal>("TotalHours")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("Year")
@@ -185,6 +188,15 @@ namespace claimcontract.Migrations
                             Role = "Manager",
                             StaffNumber = "M001",
                             Username = "manager1"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "HR One",
+                            Password = "1234",
+                            Role = "HR",
+                            StaffNumber = "H001",
+                            Username = "hr1"
                         });
                 });
 
